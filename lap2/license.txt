@@ -1,0 +1,11 @@
+Model Information:
+* title:	ASUS TUF DASH F15 LAPTOP
+* source:	https://sketchfab.com/3d-models/asus-tuf-dash-f15-laptop-550554fb61be45bcbae98354997d2aa2
+* author:	7465e (https://sketchfab.com/7465e)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "ASUS TUF DASH F15 LAPTOP" (https://sketchfab.com/3d-models/asus-tuf-dash-f15-laptop-550554fb61be45bcbae98354997d2aa2) by 7465e (https://sketchfab.com/7465e) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
