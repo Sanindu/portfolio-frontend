@@ -26,8 +26,25 @@ jobs:
 
       - name: Prepare project-page asset paths
         run: |
-          sed -i 's|/assets/|./assets/|g; s|/apple-touch-icon.png|./apple-touch-icon.png|g' index.html
-          find assets -type f -name '*.js' -exec sed -i 's|/assets/|./assets/|g' {} +
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          assets = {path.name.casefold(): path.name for path in Path("assets").iterdir() if path.is_file()}
+
+          def rewrite_asset(match):
+              requested = match.group(1)
+              actual = assets.get(requested.casefold())
+              if actual is None:
+                  raise SystemExit(f"Asset referenced but not found: {requested}")
+              return "./assets/" + actual
+
+          for page in [Path("index.html"), *Path("assets").glob("*.js")]:
+              content = page.read_text()
+              content = re.sub(r"/assets/([^\"'\s)]+)", rewrite_asset, content)
+              content = content.replace("/apple-touch-icon.png", "./apple-touch-icon.png")
+              page.write_text(content)
+          PY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
